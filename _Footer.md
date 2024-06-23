@@ -1,0 +1,1 @@
+This project under the [MIT License](https://opensource.org/license/mit)
