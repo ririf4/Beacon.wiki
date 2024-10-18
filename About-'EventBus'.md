@@ -183,6 +183,7 @@ EventBus.shutdown()
 ```
 
 This ensures that all event handlers are properly unregistered, and any ongoing event processing is stopped cleanly.
+(In fact, the shutdown process is automatic.)
 
 ---
 
