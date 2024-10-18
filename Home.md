@@ -61,6 +61,7 @@ In this example:
 #### **Who Should Use `beacon`?**
 - **Minecraft Plugin Developers**: Ideal for Bukkit/Spigot developers looking for a flexible event-handling system.
 - **Event-Driven Application Developers**: Any project that requires complex event dispatching and handling can benefit from `beacon`.
+(Originally developed by me for use in MinecraftPlugin and mods. It is inspired by [LiquidBounce](https://github.com/CCBlueX/LiquidBounce).)
 
 This event system offers a solid foundation for building responsive, maintainable, and scalable applications that rely on event-driven architecture.
 
