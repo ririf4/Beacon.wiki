@@ -3,7 +3,6 @@
 The `EventBus` is the core component of the `beacon` event system. It handles the registration, management, and processing of events and their handlers. The `EventBus` provides a centralized way to manage all event-related operations, including posting events, handling events asynchronously or synchronously, and managing event handlers' registration and unregistration.
 
 In this section, we will cover:
-- **How to register events and handlers**
 - **Processing events synchronously and asynchronously**
 - **Advanced event handling with timeouts, delays, and priorities**
 - **Shutting down the `EventBus` cleanly**
@@ -12,7 +11,6 @@ In this section, we will cover:
 
 ### **Key Features of `EventBus`**
 
-- **Event Registration**: Register event hooks (handlers) to listen for specific events.
 - **Event Processing**: Process events in synchronous or asynchronous modes.
 - **Returnable Events**: Handle events that return values (useful for request-response patterns).
 - **Flexible Timing**: Delay event processing, set timeouts for event execution, and manage priority-based execution.
@@ -20,57 +18,7 @@ In this section, we will cover:
 
 ---
 
-### **1. Event Registration**
-
-The primary responsibility of the `EventBus` is to manage the registration of events and their corresponding handlers. Handlers are registered through event hooks (`EventHook` for standard events, `ReturnableEventHook` for returnable events).
-
-#### **Registering a Standard Event Hook**
-
-To register an event handler, you use the `registerEventHook()` method. It takes the class of the event and an `EventHook` object that defines the handler's logic.
-
-```kotlin
-EventBus.registerEventHook(
-    MyEvent::class.java,
-    EventHook(
-        instance = myEventHandler,    // The event handler instance
-        handler = { event -> 
-            println("Handling MyEvent: ${event.message}")
-        },
-        ignoresCondition = false,    // Should this handler ignore any conditions?
-        priority = Priority.NORMAL,  // Priority level for execution
-        condition = { true },        // Condition for handler execution
-        timeout = null               // Optional timeout for the handler
-    )
-)
-```
-
-This registers `myEventHandler` to listen for `MyEvent`. When `MyEvent` is posted, this handler will execute based on the provided conditions and priority.
-
-#### **Registering a Returnable Event Hook**
-
-For events that return a value, you use `registerReturnableEventHook()`. These events are designed to produce a result that other parts of the system may depend on.
-
-```kotlin
-EventBus.registerReturnableEventHook(
-    MyReturnableEvent::class.java,
-    ReturnableEventHook(
-        instance = myReturnableHandler, 
-        handler = { event -> 
-            return "Result from MyReturnableEvent"
-        },
-        ignoresCondition = false,
-        priority = Priority.NORMAL,
-        condition = { true },
-        timeout = null
-    )
-)
-```
-
-Here, `myReturnableHandler` is registered to handle `MyReturnableEvent` and return a result when the event is processed.
-
----
-
-### **2. Processing Events**
+### **1. Processing Events**
 
 Once events and handlers are registered, you can process events using the `postSync()`, `postAsync()`, and other methods provided by `EventBus`.
 
@@ -96,7 +44,7 @@ This schedules `MyEvent` to be handled on a separate thread, ensuring that the m
 
 ---
 
-### **3. Advanced Event Processing**
+### **2. Advanced Event Processing**
 
 #### **Event Delays (`postDelayed()`)**
 
@@ -135,7 +83,7 @@ In this example, the event is processed, and once it completes, the callback pri
 
 ---
 
-### **4. Event Priorities**
+### **3. Event Priorities**
 
 Handlers can be registered with different priority levels to control the order in which they are executed. `Priority` enum values include:
 - **LOWEST**: Handlers with the lowest priority.
@@ -162,7 +110,7 @@ EventBus.registerEventHook(
 
 ---
 
-### **5. Initializing and Shutting Down `EventBus`**
+### **4. Initializing and Shutting Down `EventBus`**
 
 #### **Initialization (`initialize()`)**
 
